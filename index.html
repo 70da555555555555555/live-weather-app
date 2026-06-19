@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Weather App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="weather-container">
+        <h2>Weather Forecast</h2>
+        <div class="search-box">
+            <input type="text" id="city-input" placeholder="Enter city name...">
+            <button id="search-btn">Search</button>
+        </div>
+
+        <div id="weather-info" class="hidden">
+            <h3 id="city-name">Cairo</h3>
+            <p id="description">Clear Sky</p>
+            <div class="temp-box">
+                <span id="temperature">25</span>°C
+            </div>
+            <div class="details">
+                <p>💧 Humidity: <span id="humidity">50</span>%</p>
+                <p>💨 Wind: <span id="wind">12</span> km/h</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
