@@ -41,15 +41,32 @@ function getWeatherData(city) {
                 .then(res => res.json())
                 .then(weatherData => {
                     const current = weatherData.current;
+                    const code = current.weather_code; // This gives us the weather code number
 
-                    // Put the real data into our HTML elements
+                    // 1. Put the real data into our HTML elements
                     cityName.textContent = properName;
                     temperature.textContent = Math.round(current.temperature_2m);
                     humidity.textContent = current.relative_humidity_2m;
                     wind.textContent = Math.round(current.wind_speed_10m);
-                    description.textContent = "Live Conditions"; // Keyless API provides code descriptions instead of text strings
 
-                    // Reveal the weather box
+                    // 2. Clear out any background colors we added before
+                    weatherInfo.className = "weather-box"; 
+
+                    // 3. Check the code and add the matching background class
+                    if (code === 0) {
+                        description.textContent = "Clear Sky ☀️";
+                        weatherInfo.classList.add("sunny-bg");
+                    } else if (code >= 1 && code <= 3) {
+                        description.textContent = "Partly Cloudy ☁️";
+                        weatherInfo.classList.add("cloudy-bg");
+                    } else if (code >= 51 && code <= 67) {
+                        description.textContent = "Rainy Weather 🌧️";
+                        weatherInfo.classList.add("rainy-bg");
+                    } else {
+                        description.textContent = "Live Conditions";
+                    }
+
+                    // 4. Make the weather box visible
                     weatherInfo.classList.remove('hidden');
                 });
         })
