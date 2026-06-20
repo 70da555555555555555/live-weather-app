@@ -1,7 +1,7 @@
 // 1. Grab all our HTML elements
 const searchBtn = document.getElementById('search-btn');
 const cityInput = document.getElementById('city-input');
-const weatherInfo = document.getElementById('weather-info');
+const weatherInfo = document.querySelector('.weather-container'); // FIXED: Targets the whole app box
 const cityName = document.getElementById('city-name');
 const description = document.getElementById('description');
 const temperature = document.getElementById('temperature');
@@ -49,8 +49,8 @@ function getWeatherData(city) {
                     humidity.textContent = current.relative_humidity_2m;
                     wind.textContent = Math.round(current.wind_speed_10m);
 
-                    // 2. Clear out any background colors we added before
-                    weatherInfo.className = "weather-box"; 
+                    // 2. Remove any previous weather backgrounds so they don't stack up
+                    weatherInfo.classList.remove("sunny-bg", "cloudy-bg", "rainy-bg"); 
 
                     // 3. Check the code and add the matching background class
                     if (code === 0) {
@@ -66,8 +66,11 @@ function getWeatherData(city) {
                         description.textContent = "Live Conditions";
                     }
 
-                    // 4. Make the weather box visible
-                    weatherInfo.classList.remove('hidden');
+                    // 4. Make the inner weather info block visible if it was hidden
+                    const infoBox = document.getElementById('weather-info');
+                    if (infoBox) {
+                        infoBox.classList.remove('hidden');
+                    }
                 });
         })
         .catch(error => {

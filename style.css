@@ -1,3 +1,6 @@
+/* ==========================================
+   1. Base Page Styles & Reset
+   ========================================== */
 * {
     margin: 0;
     padding: 0;
@@ -6,98 +9,135 @@
 }
 
 body {
-    background: linear-gradient(135deg, #00c6ff, #0072ff);
-    height: 100vh;
+    background: #f0f2f5;
     display: flex;
     justify-content: center;
     align-items: center;
+    min-height: 100vh;
 }
 
+/* ==========================================
+   2. Main App Container
+   ========================================== */
 .weather-container {
-    background: rgba(255, 255, 255, 0.2);
-    backdrop-filter: blur(10px);
+    background: #ffffff;
     padding: 30px;
-    border-radius: 15px;
-    width: 350px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 400px;
     text-align: center;
-    color: white;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: background 0.5s ease, color 0.5s ease; /* Smooth transition when colors shift */
 }
 
 h2 {
+    font-size: 1.5rem;
     margin-bottom: 20px;
-    font-weight: 600;
+    color: inherit; /* Allows text to change color dynamically if wrapper shifts color */
 }
 
+/* ==========================================
+   3. Search Input & Button
+   ========================================== */
 .search-box {
     display: flex;
     gap: 10px;
     margin-bottom: 25px;
 }
 
-input {
+.search-box input {
     flex: 1;
-    padding: 10px 15px;
-    border: none;
-    border-radius: 25px;
+    padding: 12px 15px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    font-size: 1rem;
     outline: none;
-    font-size: 16px;
 }
 
-button {
-    background: #ff4757;
-    color: white;
+.search-box button {
+    background: #2563eb;
+    color: #ffffff;
     border: none;
-    padding: 10px 20px;
-    border-radius: 25px;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-size: 1rem;
     cursor: pointer;
-    font-weight: bold;
-    transition: background 0.2s;
+    font-weight: 600;
+    transition: background 0.2s ease;
 }
 
-button:hover {
-    background: #ff6b81;
+.search-box button:hover {
+    background: #1d4ed8;
 }
 
-/* Weather Info Styling */
-.temp-box {
-    font-size: 64px;
-    font-weight: bold;
-    margin: 15px 0;
+/* ==========================================
+   4. Weather Info Structure
+   ========================================== */
+#weather-info {
+    margin-top: 10px;
+}
+
+#city-name {
+    font-size: 2rem;
+    margin-bottom: 5px;
 }
 
 #description {
-    font-size: 18px;
+    font-size: 1.1rem;
     text-transform: capitalize;
+    margin-bottom: 15px;
     opacity: 0.9;
+}
+
+.temp-box {
+    font-size: 3.5rem;
+    font-weight: bold;
+    margin-bottom: 20px;
 }
 
 .details {
     display: flex;
     justify-content: space-around;
-    margin-top: 25px;
-    padding-top: 20px;
-    border-top: 1px solid rgba(255, 255, 255, 0.2);
-    font-size: 14px;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    padding-top: 15px;
+    margin-top: 15px;
 }
 
-/* This utility class hides the weather info until we actually have data */
-.hidden {
-    display: none;
+.details p {
+    font-size: 0.95rem;
 }
-/* Weather Condition Backgrounds */
+
+/* Utility class to hide elements initially */
+.hidden {
+    display: none !important;
+}
+
+/* ==========================================
+   5. Dynamic Weather Condition Backgrounds
+   ========================================== */
 .sunny-bg {
-    background: linear-gradient(135deg, #f59e0b, #d97706); /* Warm orange/gold */
-    color: #ffffff;
+    background: linear-gradient(135deg, #f59e0b, #d97706) !important; /* Warm orange/gold */
+    color: #ffffff !important;
+}
+
+.sunny-bg .details {
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
 }
 
 .cloudy-bg {
-    background: linear-gradient(135deg, #64748b, #475569); /* Cool slate grey */
-    color: #ffffff;
+    background: linear-gradient(135deg, #64748b, #475569) !important; /* Cool slate grey */
+    color: #ffffff !important;
+}
+
+.cloudy-bg .details {
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
 }
 
 .rainy-bg {
-    background: linear-gradient(135deg, #1e3a8a, #0f172a); /* Deep stormy blue */
-    color: #ffffff;
+    background: linear-gradient(135deg, #1e3a8a, #0f172a) !important; /* Deep stormy blue */
+    color: #ffffff !important;
+}
+
+.rainy-bg .details {
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
 }
